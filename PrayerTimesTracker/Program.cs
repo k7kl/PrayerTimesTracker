@@ -2,28 +2,31 @@
 {
     internal class Program
     {
-        static string NextPrayer(int Hour)
+        static string NextPrayer(TimeSpan TimeNow)
         {
-            if (Hour>23 || Hour < 0) {
-                return "error";
-            }
-            if (Hour >= 0 && Hour < 5)
+            TimeSpan FajrTime = new TimeSpan(4,50,0);
+            TimeSpan DhuhrTime = new TimeSpan(11, 45, 0);
+            TimeSpan AsrTime = new TimeSpan(14, 58, 0);
+            TimeSpan MaghribTime = new TimeSpan(17, 23, 0);
+            TimeSpan IshaTime = new TimeSpan(18, 35, 0);
+            
+            if (TimeNow < FajrTime)
             {
                 return "Fajr";
             }
-            else if (Hour >= 5 && Hour < 12)
+            else if (TimeNow < DhuhrTime)    
             {
                 return "Dhuhr";
             }
-            else if (Hour >= 12 && Hour < 15)
+            else if (TimeNow < AsrTime)
             {
                 return "Asr";
             }
-            else if (Hour >= 15 && Hour < 18)
+            else if (TimeNow < MaghribTime)
             {
                 return "Maghrib";
             }
-            else if (Hour >= 18 && Hour < 20)
+            else if (TimeNow < IshaTime)
             {
                 return "Isha";
             }
@@ -34,9 +37,11 @@
         }
         static void Main(string[] args)
         {
-            int Hour = DateTime.Now.Hour;
-            Console.WriteLine(Hour);
-            Console.WriteLine(NextPrayer(Hour)); 
+            DateTime Time = DateTime.Now;
+
+            TimeSpan timeSpan = new TimeSpan(Time.Hour,Time.Minute,Time.Second);
+            Console.WriteLine($"Time now is: {timeSpan}");
+            Console.WriteLine($"Next prayer is {NextPrayer(timeSpan)}"); 
         }
     }
 }
